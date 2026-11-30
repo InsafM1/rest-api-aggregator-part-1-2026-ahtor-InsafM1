@@ -6,6 +6,8 @@ import com.aggregator.core.source.ApiSource;
 import com.aggregator.core.source.SourceException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+
+import java.io.IOException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
@@ -43,7 +45,7 @@ public class JsonPlaceholderSource implements ApiSource {
                 items.add(mapToItem(dto));
             }
             return items;
-        } catch (Exception e) {
+        } catch (IOException e) {
             throw new SourceException("JSONPlaceholder parse error", e);
         }
     }

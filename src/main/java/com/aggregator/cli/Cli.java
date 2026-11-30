@@ -4,10 +4,10 @@ import com.aggregator.core.aggregation.AggregationResult;
 import com.aggregator.core.aggregation.Aggregator;
 import com.aggregator.core.model.AggregatedItem;
 import com.aggregator.core.storage.Storage;
+import com.aggregator.core.storage.StorageException;
 import com.aggregator.core.storage.WriteMode;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -75,7 +75,7 @@ public class Cli {
                     + result.errors().size() + " errors");
             result.errors().forEach(e -> System.out.println("  - " + e));
             return 0;
-        } catch (Exception e) {
+        } catch (StorageException e) {
             log.error("Polling failed", e);
             System.err.println("Polling failed: " + e.getMessage());
             return 2;
@@ -104,7 +104,7 @@ public class Cli {
                     : storage.loadBySource(parsed.sourceFilter());
             printer.print(items);
             return 0;
-        } catch (Exception e) {
+        } catch (StorageException e) {
             log.error("Show failed", e);
             System.err.println("Show failed: " + e.getMessage());
             return 2;

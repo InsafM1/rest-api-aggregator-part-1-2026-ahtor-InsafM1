@@ -1,10 +1,13 @@
 package com.aggregator.core.source.frankfurter;
 
 import com.aggregator.core.http.HttpClientWrapper;
+import com.aggregator.core.http.HttpException;
 import com.aggregator.core.model.AggregatedItem;
 import com.aggregator.core.source.ApiSource;
 import com.aggregator.core.source.SourceException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+
+import java.io.IOException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
@@ -14,7 +17,6 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 public class FrankfurterSource implements ApiSource {
-
     private static final String BASE_URL = "https://api.frankfurter.app/latest";
 
     private final HttpClientWrapper http;
@@ -35,7 +37,7 @@ public class FrankfurterSource implements ApiSource {
         try {
             FrankfurterDto dto = mapper.readValue(json, FrankfurterDto.class);
             return List.of(mapToItem(dto));
-        } catch (Exception e) {
+        } catch (IOException e) {
             throw new SourceException("Frankfurter parse error", e);
         }
     }

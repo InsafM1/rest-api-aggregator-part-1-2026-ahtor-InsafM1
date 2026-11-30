@@ -1,6 +1,9 @@
 package com.aggregator;
 
 import com.aggregator.cli.Cli;
+import com.aggregator.core.http.HttpException;
+import com.aggregator.core.source.SourceException;
+import com.aggregator.core.storage.StorageException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -12,7 +15,7 @@ public class Main {
             Cli cli = AppFactory.createCli();
             int exitCode = cli.run(args);
             System.exit(exitCode);
-        } catch (Exception e) {
+        } catch (SourceException | StorageException | HttpException e) {
             log.error("Fatal error", e);
             System.err.println("Fatal error: " + e.getMessage());
             System.exit(2);

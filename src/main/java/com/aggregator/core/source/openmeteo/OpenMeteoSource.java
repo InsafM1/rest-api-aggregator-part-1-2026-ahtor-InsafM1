@@ -6,6 +6,7 @@ import com.aggregator.core.source.ApiSource;
 import com.aggregator.core.source.SourceException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import java.io.IOException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
@@ -35,7 +36,7 @@ public class OpenMeteoSource implements ApiSource {
         try {
             OpenMeteoDto dto = mapper.readValue(json, OpenMeteoDto.class);
             return List.of(mapToItem(dto));
-        } catch (Exception e) {
+        } catch (IOException e) {
             throw new SourceException("Open-Meteo parse error", e);
         }
     }
