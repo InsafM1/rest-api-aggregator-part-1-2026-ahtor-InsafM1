@@ -47,7 +47,7 @@ mvn clean package
 
 bash
 
-java -jar target/rest-aggregator-1.0.jar poll --sources open-meteo,frankfurter --format json --mode new
+java -jar target/REST-API-part-1-1.0-SNAPSHOT-jar-with-dependencies.jar poll --sources open-meteo,frankfurter --format json --mode new
 
 Параметры:
 
@@ -60,25 +60,7 @@ java -jar target/rest-aggregator-1.0.jar poll --sources open-meteo,frankfurter -
 bash
 
 # весь файл
-java -jar target/rest-aggregator-1.0.jar show --format json
+java -jar target/REST-API-part-1-1.0-SNAPSHOT-jar-with-dependencies.jar show --format json
 
 # только данные указанного источника
-java -jar target/rest-aggregator-1.0.jar show --format json --source open-meteo
-
-Тестирование
-
-Тесты покрывают бизнес-логику, хранилища, агрегатор и CLI. Сетевые вызовы к реальным API не выполняются: HTTP-клиент подменяется заглушкой через Mockito.
-
-Запуск всех тестов:
-
-bash
-
-mvn test
-
-Что покрыто:
-
-    OpenMeteoSourceTest, FrankfurterSourceTest, JsonPlaceholderSourceTest — маппинг JSON в единую модель, сборка URL, обработка ошибок;
-    JsonStorageTest, CsvStorageTest — цикл save/load, режимы NEW/APPEND, фильтрация по источнику;
-    AggregatorTest — оркестрация, устойчивость к падению одного из источников;
-    JavaHttpClientWrapperTest — обработка статусов 200 и 500, недоступность сети (локальный тестовый сервер);
-    CliTest — валидация аргументов (неверный формат, отсутствие значения).
+java -jar target/REST-API-part-1-1.0-SNAPSHOT-jar-with-dependencies.jar show --format json --source open-meteo
